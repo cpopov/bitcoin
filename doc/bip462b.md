@@ -1,16 +1,19 @@
 # BIP 462b reference implementation
 
-This branch implements version 0.4.3 of the draft **BIP 462b, Soft-Fork
+This branch implements version 0.4.5 of the draft **BIP 462b, Soft-Fork
 Demurrage Security Budget** (`bip-0462b.md`), except for the points listed under
-[Differences from draft 0.4.3](#differences-from-draft-043). It was first
+[Differences from draft 0.4.5](#differences-from-draft-045). It was first
 written against version 0.1.0. Versions 0.2.0 and 0.3.0 address the problems it
 found in 0.1.0, listed below. Version 0.4.0 follows a review of 0.3.1 and of
 this branch. Versions 0.4.1 and 0.4.2 change no rule: they record that this
 branch now covers the wallet, PSBT, snapshots and the remaining interfaces.
-Version 0.4.3 changes no rule either, and nothing in this branch: it states that
-the charge is a floor on what a spend pays, with the fee bid on top of it, and
-settles that fees do not count towards the target. No version changes a mainnet
-consensus rule when both deployments activate together.
+Versions 0.4.3 to 0.4.5 change no rule either, and no code in this branch.
+Version 0.4.3 states that the charge is a floor on what a spend pays, with the
+fee bid on top of it, and settles that fees do not count towards the target.
+Version 0.4.4 updates the comparison with BIP 462 to its draft 0.6.0, and adds
+worked charges and a comparison with EIP-1559. Version 0.4.5 corrects how the
+draft describes this branch's rate and index. No version changes a mainnet consensus rule when both
+deployments activate together.
 
 The demurrage is charged when an output is spent. The block owes the charge, the
 coinbase pays it into a pool output, and a deterministic claim transaction at
@@ -382,7 +385,7 @@ This follows the draft's `getblocktemplate` section as of version 0.4.0.
   `default_witness_commitment` is still the witness commitment. The contribution
   is not one of the outputs it describes.
 
-## Differences from draft 0.4.3
+## Differences from draft 0.4.5
 
 - **PSBT.** The type of the confirmation height field, `0x20`, is provisional.
   BIP 174's registry has not assigned one.
